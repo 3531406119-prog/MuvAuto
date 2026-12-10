@@ -22,3 +22,9 @@ desktop.ini
 # ---- 本地临时对照 ----
 _scratch/
 *.tmp
+
+# ---- 打包产物 ----
+build/
+dist/
+*.spec
+

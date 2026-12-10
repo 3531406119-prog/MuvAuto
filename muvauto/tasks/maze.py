@@ -24,6 +24,7 @@ from datetime import datetime
 
 import cv2
 
+from ..core.paths import app_root, asset
 from ..core import vision
 from ..core.win import (REF_H, REF_W, clear_cover, click, find_window, grab,
                         imwrite, raise_window, unraise_window)
@@ -101,8 +102,8 @@ SLOTS = {
 }
 SLOT_HALF = (140, 30)
 
-_ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-TPL_DIR = os.path.join(_ROOT, "assets", "templates")
+_ROOT = app_root()
+TPL_DIR = asset("templates")
 _STATE_DIR = os.path.join(_ROOT, "data")
 _ROT_FILE = os.path.join(_STATE_DIR, ".relic_rot")
 

@@ -15,6 +15,7 @@ import time
 import tkinter as tk
 from tkinter import ttk
 
+from ..core.paths import app_root
 from ..core import win as winmod
 from ..core.engine import Engine
 from ..core.logbus import LogBus, LogEvent
@@ -44,7 +45,7 @@ class App(tk.Tk):
         self.minsize(900, 560)
         self.configure(bg=BG)
 
-        here = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+        here = app_root()
         self.settings = Settings(os.path.join(here, "data", "settings.json"), {
             "task": "maze",
             "target_cycles": 400,
@@ -67,7 +68,7 @@ class App(tk.Tk):
     def _load_extensions(self) -> None:
         from ..core.plugin import PluginAPI, load_all
 
-        here = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+        here = app_root()
         self.ext_dirs = [os.path.join(here, "extensions")]
         self.ext_dirs = [d for d in self.ext_dirs if os.path.isdir(d)]
         if not self.ext_dirs:

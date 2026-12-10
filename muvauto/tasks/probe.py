@@ -15,6 +15,7 @@ from __future__ import annotations
 import os
 from datetime import datetime
 
+from ..core.paths import data_dir
 from ..core.win import find_window, grab, imwrite, raise_window
 from .maze import build_vision, classify
 
@@ -30,8 +31,7 @@ def run_probe(ctx, *, save: bool = True):
     st = classify(im, tv)
     ctx.log(f"当前画面判定: {st}")
     if save:
-        root = os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(
-            os.path.abspath(__file__)))), "data", "shots")
+        root = data_dir("shots")
         os.makedirs(root, exist_ok=True)
         p = os.path.join(root, f"probe_{datetime.now():%H%M%S}_{st}.png")
         try:

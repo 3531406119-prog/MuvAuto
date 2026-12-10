@@ -53,6 +53,17 @@ python run.py run maze 600 target_cycles=20   # 不开界面跑 600 秒，目标
 
 `doctor` 全绿再开跑。游戏窗口必须是**可交互的普通窗口**，被别的东西压住就抓不到画面。
 
+### 想要一个 exe
+
+```powershell
+build_exe.bat            # 双击即可，产物在 dist\MuvAuto.exe
+```
+
+单文件、约 75 MB、不需要装 Python。打包后 `assets/` 被压进 exe（启动时解到临时目录），
+`extensions/` 仍然读 exe 隔壁那份——所以**把 `MuvAuto.exe` 和 `extensions/` 放同一个文件夹**就能用，
+往里丢 `.py` 照样生效。路径统一走 `muvauto/core/paths.py`：`app_root()` 是可写根（exe 所在目录），
+`resource_root()` 是只读资源根（onefile 时是 `sys._MEIPASS`）。
+
 ---
 
 ## 目录
@@ -60,7 +71,8 @@ python run.py run maze 600 target_cycles=20   # 不开界面跑 600 秒，目标
 ```
 MuvAuto/
 ├─ run.py                    入口：界面 / doctor / headless
-├─ MuvAuto.bat               双击启动
+├─ MuvAuto.bat               双击启动（源码版）
+├─ build_exe.bat             打单文件 exe
 ├─ assets/templates/         像素模板（全部在 1900x971 基准坐标系下标定）
 ├─ muvauto/
 │  ├─ core/
@@ -69,6 +81,7 @@ MuvAuto/
 │  │  ├─ engine.py           任务注册 + 线程 + 停止信号
 │  │  ├─ logbus.py           日志与事件总线
 │  │  ├─ plugin.py           扩展加载器
+│  │  ├─ paths.py            可写根 / 资源根的唯一定义（源码与打包共用）
 │  │  └─ settings.py         配置持久化
 │  ├─ tasks/maze.py          迷宫循环（状态机 + 交换所投矿）
 │  └─ ui/app.py              tkinter 外壳

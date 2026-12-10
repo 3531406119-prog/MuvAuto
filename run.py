@@ -10,14 +10,26 @@ import os
 import sys
 
 
+def _fix_stdio() -> None:
+    """--windowed 打包后 sys.stdout/stderr 是 None，任何 print 都会抛
+    AttributeError 并静默退出。先补一个 /dev/null 兜底。"""
+    if sys.stdout is None:
+        sys.stdout = open(os.devnull, "w", encoding="utf-8", errors="ignore")
+    if sys.stderr is None:
+        sys.stderr = open(os.devnull, "w", encoding="utf-8", errors="ignore")
+
+
 def _ensure_path() -> str:
-    here = os.path.dirname(os.path.abspath(__file__))
+    from muvauto.core.paths import app_root, asset
+    here = app_root()
     if here not in sys.path:
         sys.path.insert(0, here)
     return here
 
 
 def doctor(here: str) -> int:
+    from muvauto.core.paths import asset
+
     print("== MuvAuto 自检 ==")
     try:
         import cv2, numpy  # noqa: F401
@@ -41,7 +53,7 @@ def doctor(here: str) -> int:
         b = win.client_box(h)
         print(f"  client   {b.w}x{b.h} @ ({b.x},{b.y})")
 
-    tpl = os.path.join(here, "assets", "templates")
+    tpl = asset("templates")
     if os.path.isdir(tpl):
         n = len([f for f in os.listdir(tpl) if f.endswith(".png")])
         print(f"  templates {n} 张 -> {tpl}")
@@ -94,6 +106,7 @@ def headless(here: str, task: str, seconds: int, extra: dict | None = None) -> i
 
 
 def main() -> int:
+    _fix_stdio()
     here = _ensure_path()
     if len(sys.argv) > 2 and sys.argv[1] == "run":
         secs = int(sys.argv[3]) if len(sys.argv) > 3 else 600
