@@ -1,0 +1,24 @@
+# ---- Python ----
+__pycache__/
+*.py[cod]
+*.pyd
+*.egg-info/
+.venv/
+venv/
+
+# ---- 运行时产物 ----
+# data/ 里是配置、轮转游标、日志和截图，全部是本机状态，不入库
+data/*
+!data/.gitkeep
+
+# ---- 用记事本 / 编辑器留下的垃圾 ----
+*.swp
+*.bak
+*~
+Thumbs.db
+desktop.ini
+.DS_Store
+
+# ---- 本地临时对照 ----
+_scratch/
+*.tmp
