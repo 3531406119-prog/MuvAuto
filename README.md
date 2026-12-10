@@ -55,6 +55,11 @@ python run.py run maze 600 target_cycles=20   # 不开界面跑 600 秒，目标
 
 ### 想要一个 exe
 
+不想自己打包的话，去 [Releases](https://github.com/3531406119-prog/MuvAuto/releases/latest) 下现成的
+`MuvAuto.exe`（Windows x64，约 75 MB，不需要装 Python）。
+
+自己打：
+
 ```powershell
 build_exe.bat            # 双击即可，产物在 dist\MuvAuto.exe
 ```
